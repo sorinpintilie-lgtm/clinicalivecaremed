@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carelivemed - Clinică Medicală Dr. Șaptefrați Vlad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABILE CULORI (Extrase din Logo) --- */
+        :root {
+            --primary-blue: #3288d6;
+            --primary-green: #47b010;
+            --dark-grey: #4a4a4a;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-color: #333333;
+            --promo-height: 40px;
+            --promo-safe-top: env(safe-area-inset-top, 0px);
+            --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
+        }
+
+        /* --- RESET & BAZĂ --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-color); line-height: 1.6; padding-top: var(--promo-total); }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; color: var(--dark-grey); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 2.2rem; color: var(--primary-blue); }
+
+        /* --- BUTOANE --- */
+        .btn { display: inline-block; padding: 12px 24px; border-radius: 5px; font-weight: 600; cursor: pointer; transition: 0.3s; border: none; }
+        .btn-primary { background: var(--primary-green); color: var(--white); }
+        .btn-primary:hover { background: #3a8f0d; }
+        .btn-secondary { background: var(--primary-blue); color: var(--white); }
+        .btn-secondary:hover { background: #2770b3; }
+
+        /* --- HEADER --- */
+        header { position: sticky; top: var(--promo-total); background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 50; padding: 15px 0; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+
+        /* --- PROMO BAR --- */
+        .promo-bar { position: fixed; top: 0; left: 0; width: 100%; z-index: 9999; background: #F2B94B; color: #1F2933; border-bottom: 1px solid rgba(0,0,0,0.1); height: var(--promo-height); padding-top: var(--promo-safe-top); box-sizing: content-box; }
+        .promo-bar .promo-inner { height: 100%; max-width: min(1240px, 92vw); margin: 0 auto; padding: 0 16px; display: flex; align-items: center; }
+        .promo-bar .promo-desktop { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; }
+        .promo-bar .promo-desktop span { font-size: 15px; line-height: 1; font-weight: normal; white-space: nowrap; }
+        .promo-bar .promo-desktop a.btn-whatsapp { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: #2F80ED; padding: 8px 12px; font-size: 15px; line-height: 1; font-weight: normal; color: white; }
+        .promo-bar .promo-desktop a.btn-whatsapp:hover { opacity: 0.9; }
+        .promo-bar .promo-mobile { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1; font-weight: normal; }
+        .promo-bar .promo-mobile .truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .promo-bar .promo-mobile .shrink { flex-shrink: 0; white-space: nowrap; }
+        @media (max-width: 768px) {
+            .promo-bar .promo-desktop { display: none; }
+            .promo-bar .promo-mobile { display: flex; }
+        }
+
+        /* --- WHATSAPP FLOATING BUTTON --- */
+        .whatsapp-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; background: #25D366; color: white; border-radius: 50%; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); transition: all 0.3s; }
+        .whatsapp-float:hover { opacity: 0.9; transform: scale(1.1); }
+        .whatsapp-float svg { width: 32px; height: 32px; }
+        .logo img { height: 50px; }
+        .logo { display: flex; align-items: center; }
+        nav ul { display: flex; gap: 20px; }
+        nav ul li a { font-weight: 600; text-transform: uppercase; font-size: 0.9rem; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--primary-green); }
+        .header-contact { display: flex; align-items: center; gap: 15px; }
+        .header-phone { font-weight: bold; color: var(--primary-blue); }
+
+        /* --- HERO SECTION --- */
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero.jpg') center/cover; display: flex; align-items: center; text-align: center; color: var(--white); }
+        .hero h1 { color: var(--white); font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 15px; justify-content: center; }
+
+        @media (max-width: 768px) {
+            .hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('heromobile.jpg') center/cover; }
+        }
+
+        /* --- DESPRE NOI --- */
+        .about { padding: 80px 0; background: var(--light-bg); text-align: center; }
+        .about p { max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1rem; }
+        .features { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .feature-box { text-align: center; width: 250px; }
+        .feature-box i { font-size: 3rem; color: var(--primary-blue); margin-bottom: 15px; }
+
+        /* --- SERVICII GRID --- */
+        .services { padding: 80px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .service-card { background: var(--white); border: 1px solid #eee; padding: 30px 20px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; }
+        .service-card:hover { transform: translateY(-5px); border-color: var(--primary-green); }
+        .service-card i { font-size: 2.5rem; color: var(--primary-green); margin-bottom: 15px; }
+
+        /* --- ECHIPA (CARUSEL) --- */
+        .team { padding: 80px 0; background: var(--light-bg); position: relative; }
+        .carousel-wrapper { position: relative; display: flex; align-items: center; }
+        .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 20px; padding: 10px 0; scrollbar-width: none; }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .doctor-card { flex: 0 0 calc(25% - 15px); /* 4 pe desktop */ scroll-snap-align: start; background: var(--white); border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .doctor-card i { font-size: 4rem; color: var(--primary-blue); margin-bottom: 15px; }
+        .doctor-card h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--primary-blue); }
+        .doctor-card p { font-size: 0.85rem; color: #666; }
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--primary-blue); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 10; font-size: 1.2rem; }
+        .prev-btn { left: -20px; }
+        .next-btn { right: -20px; }
+
+        /* --- TARIFE --- */
+        .pricing { padding: 80px 0; }
+        .tabs-desktop { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
+        .tab-btn { padding: 10px 15px; border: 1px solid var(--primary-blue); background: var(--white); color: var(--primary-blue); border-radius: 5px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary-blue); color: var(--white); }
+        .tabs-mobile { display: none; width: 100%; padding: 12px; font-size: 1rem; margin-bottom: 30px; border-radius: 5px; border: 1px solid var(--primary-blue); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: var(--primary-blue); color: var(--white); }
+        tr:nth-child(even) { background-color: var(--light-bg); }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact { padding: 80px 0; background: var(--light-bg); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .contact-info p { margin-bottom: 15px; font-size: 1.1rem; }
+        .contact-info i { color: var(--primary-green); width: 25px; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        form input, form select, form textarea { padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+        footer { background: var(--dark-grey); color: var(--white); text-align: center; padding: 20px 0; }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .doctor-card { flex: 0 0 calc(50% - 10px); } /* 2 pe tableta */
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-btns { flex-direction: column; }
+            .tabs-desktop { display: none; }
+            .tabs-mobile { display: block; }
+            .doctor-card { flex: 0 0 80%; margin: 0 auto; } /* one card per view on mobile */
+            .carousel-track { padding: 10px 30px; } /* extra padding on sides */
+            .carousel-btn { display: none; } /* hide arrows on mobile */
+            .contact-grid { grid-template-columns: 1fr; }
+            iframe { width: 100% !important; }
+        }
+
+        /* --- SCROLL INDICATOR --- */
+        .scroll-indicator {
+            display: none;
+            text-align: center;
+            padding: 15px 0;
+            color: var(--primary-blue);
+        }
+        .scroll-indicator svg {
+            animation: swing 1.5s ease-in-out infinite;
+        }
+        @keyframes swing {
+            0%, 100% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+        @media (max-width: 768px) {
+            .scroll-indicator { display: block; }
+        }
+
+        /* --- SETĂRI MENIU MOBIL --- */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .hidden-mobile { display: none !important; }
+            nav#mainNav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                display: none;
+                flex-direction: column;
+                z-index: 999;
+            }
+            nav#mainNav.active { display: flex; }
+            nav#mainNav ul {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+                padding: 0;
+            }
+            nav#mainNav ul li {
+                width: 100%;
+                border-bottom: 1px solid var(--light-bg);
+            }
+            nav#mainNav ul li a {
+                display: block;
+                padding: 15px 20px;
+                font-size: 1.1rem;
+                color: var(--dark-grey);
+            }
+            nav#mainNav ul li a:hover {
+                background: var(--light-bg);
+                color: var(--primary-blue);
+            }
+        }
+
+        /* --- FOOTER DETALIAT --- */
+        .footer-detailed {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            padding-top: 70px;
+            font-size: 0.95rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .footer-logo-wrapper {
+            background: var(--white);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .footer-logo { height: 45px; display: block; }
+        .brand-col p { line-height: 1.7; margin-bottom: 20px; }
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+        .footer-col.mt-4 { margin-top: 30px; }
+        .links-col ul { list-style: none; padding: 0; }
+        .links-col ul li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .links-col ul li i { color: var(--primary-green); font-size: 0.8rem; }
+        .links-col ul li a { color: #e0e0e0; transition: all 0.3s ease; }
+        .links-col ul li a:hover { color: var(--primary-blue); padding-left: 5px; }
+        .contact-col p { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 15px; }
+        .contact-col p i { color: var(--primary-blue); font-size: 1.1rem; margin-top: 4px; }
+        .contact-col a:hover { color: var(--primary-green); }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover { background: var(--primary-blue); transform: translateY(-3px); }
+        .footer-bottom { background: #2a2a2a; padding: 20px 0; border-top: 1px solid #444; }
+        .bottom-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .bottom-flex p { margin: 0; font-size: 0.9rem; color: #bbb; }
+        .legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .legal-links a { color: #bbb; font-size: 0.9rem; transition: color 0.3s; }
+        .legal-links a:hover { color: var(--primary-green); }
+        @media (max-width: 768px) {
+            .bottom-flex { flex-direction: column; text-align: center; justify-content: center; }
+            .legal-links { justify-content: center; margin-top: 10px; }
+        }
+
+        /* --- POWERED BY --- */
+        .powered-by {
+            background: #2a2a2a;
+            padding: 15px 0;
+            text-align: center;
+        }
+        .powered-by-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .powered-by-link:hover {
+            color: #aaa;
+        }
+        .powered-by-link:hover .skyro-logo {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .skyro-logo {
+            height: 30px;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PROMO BAR -->
+    <div class="promo-bar">
+        <div class="promo-inner">
+            <div class="promo-desktop">
+                <span>
+                    Concept demo • Conținut orientativ • Dezvoltat de sky.ro •
+                    <a class="text-[#2F80ED] no-underline hover:underline" href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a>
+                    •
+                    <a class="text-[#2F80ED] no-underline hover:underline" href="tel:+40720088880">+4 0720 088 880</a>
+                </span>
+                <a class="btn-whatsapp" href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            <div class="promo-mobile">
+                <div class="truncate">Concept demo</div>
+                <div class="shrink">Dezvoltat de sky.ro</div>
+                <a class="shrink" style="color: #2F80ED; text-decoration: none;" href="tel:+40720088880">+4 0720 088 880</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="logo.png" alt="Carelivemed Logo" style="height: 50px;">
+                <h2 style="color: var(--primary-blue); margin-left: 10px;">CARELIVE<span style="color: var(--primary-green);">MED</span></h2>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Deschide meniul">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="var(--primary-blue)">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                </svg>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#acasa">Acasă</a></li>
+                    <li><a href="#despre">Despre Noi</a></li>
+                    <li><a href="#echipa">Echipa</a></li>
+                    <li><a href="#tarife">Tarife</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-contact hidden-mobile">
+                <span class="header-phone"><i class="fas fa-phone"></i> +407 345 55 432</span>
+                <a href="#contact" class="btn btn-primary">Programează-te</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="acasa" class="hero">
+        <div class="container">
+            <h1>Excelență Medicală & Stomatologică</h1>
+            <p>Îngrijire la cele mai înalte standarde pentru sănătatea ta, într-o clinică multidisciplinară modernă.</p>
+            <div class="hero-btns">
+                <a href="#echipa" class="btn btn-secondary">Cunoaște Echipa</a>
+                <a href="#tarife" class="btn btn-primary">Lista de Tarife</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="despre" class="about">
+        <div class="container">
+            <h2 class="section-title">Despre Care Live Med</h2>
+            <p>Fondată de Dr. Șaptefrați Vlad, clinica Carelivemed reunește o echipă de specialiști dedicați sănătății tale. Oferim o abordare completă, de la stomatologie generală și implantologie, până la obstetrică-ginecologie, cardiologie și chirurgie plastică.</p>
+            <div class="features">
+                <div class="feature-box">
+                    <i class="fas fa-user-md"></i>
+                    <h4>Echipă Multidisciplinară</h4>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-microscope"></i>
+                    <h4>Tehnologie Modernă</h4>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Ambient Relaxant</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="echipa" class="team">
+        <div class="container">
+            <h2 class="section-title">Echipa Noastră</h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev-btn" onclick="scrollCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track" id="teamTrack">
+                    </div>
+                <button class="carousel-btn next-btn" onclick="scrollCarousel(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarife" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Tarife și Servicii</h2>
+            
+            <select class="tabs-mobile" id="mobileCatSelect" onchange="changeCategory(this.value)">
+                </select>
+
+            <div class="tabs-desktop" id="desktopTabs">
+                </div>
+
+            <table id="pricingTable">
+                <thead>
+                    <tr>
+                        <th>Serviciu / Intervenție</th>
+                        <th style="width: 150px; text-align: right;">Tarif (Lei)</th>
+                    </tr>
+                </thead>
+                <tbody id="pricingBody">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Informații Utile</h3><br>
+                    <p><i class="fas fa-map-marker-alt"></i> Strada 1 Decembrie 1918, Bloc 60 Vamă, parter</p>
+                    <p><i class="fas fa-phone"></i> +407 345 55 432</p>
+                    <p><i class="fas fa-envelope"></i> receptie@carelivemed.ro</p>
+                    <br>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2732.3085529847503!2d25.980987!3d43.906828!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40ae6757a02f03af%3A0x2f3adf6ff1dc6b44!2sClinica%20CareLiveMed%20Dr.%20Saptefrati%20Vlad!5e1!3m2!1sro!2sus!4v1771593100299!5m2!1sro!2sus" width="100%" height="300" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="contact-form">
+                    <h3>Programează-te Online</h3><br>
+                    <form onsubmit="event.preventDefault(); alert('Formularul a fost trimis! Vă vom contacta în curând.');">
+                        <input type="text" placeholder="Nume și Prenume" required>
+                        <input type="tel" placeholder="Număr de Telefon" required>
+                        <select required>
+                            <option value="">Alege Departamentul...</option>
+                            <option value="stoma">Stomatologie</option>
+                            <option value="ginecologie">Obstetrică-Ginecologie</option>
+                            <option value="cardiologie">Cardiologie</option>
+                            <option value="altul">Altele</option>
+                        </select>
+                        <textarea rows="4" placeholder="Mesajul tău scurt (opțional)"></textarea>
+                        <button type="submit" class="btn btn-primary">Trimite Solicitarea</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-detailed">
+        <div class="container footer-grid">
+            
+            <div class="footer-col brand-col">
+                <div class="footer-logo-wrapper">
+                    <img src="logo.png" alt="Carelivemed Logo" class="footer-logo">
+                    <span style="color: var(--primary-blue); font-weight: bold; font-size: 1.2rem; margin-left: 10px;">CARELIVE<span style="color: var(--primary-green);">MED</span></span>
+                </div>
+                <p>O echipă multidisciplinară dedicată sănătății tale. Oferim servicii medicale și stomatologice la cele mai înalte standarde de siguranță și confort.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4>Informații Utile</h4>
+                <ul>
+                    <li><i class="fas fa-chevron-right"></i> <a href="#acasa">Acasă</a></li>
+                    <li><i class="fas fa-chevron-right"></i> <a href="#despre">Despre Noi</a></li>
+                    <li><i class="fas fa-chevron-right"></i> <a href="#echipa">Echipa Medicală</a></li>
+                    <li><i class="fas fa-chevron-right"></i> <a href="#tarife">Lista de Tarife</a></li>
+                    <li><i class="fas fa-chevron-right"></i> <a href="#contact">Contact și Locație</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Detalii Contact</h4>
+                <p><i class="fas fa-map-marker-alt"></i> <span>Strada 1 Decembrie 1918, Bloc 60 Vamă, parter</span></p>
+                <p><i class="fas fa-phone"></i> <a href="tel:+40734555432">+407 345 55 432</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:receptie@carelivemed.ro">receptie@carelivemed.ro</a></p>
+                
+                <h4 class="mt-4">Program de lucru</h4>
+                <p><i class="far fa-clock"></i> Luni - Vineri: 08:00 - 20:00</p>
+                <p><i class="far fa-clock"></i> Sâmbătă: 09:00 - 14:00</p>
+            </div>
+
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container bottom-flex">
+                <p>© 2026 Carelivemed - Dr. Șaptefrați Vlad. Toate drepturile rezervate.</p>
+                <div class="legal-links">
+                    <a href="#">Termeni și Condiții</a>
+                    <a href="#">Politică de Confidențialitate</a>
+                    <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">A.N.P.C.</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="powered-by">
+            <a href="https://sky.ro" target="_blank" rel="noopener noreferrer" class="powered-by-link">
+                <span>Crafted in the clouds by</span>
+                <img src="skyro.png" alt="Sky.ro" class="skyro-logo">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // --- LOGICĂ MENIU MOBIL ---
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mainNav = document.getElementById('mainNav');
+        const navLinks = document.querySelectorAll('#mainNav ul li a');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                }
+            });
+        });
+
+        // --- 1. DATELE ECHIPEI ---
+        const doctors = [
+            { name: "Dr. Șaptefrați Vlad", spec: "Stomatolog generalist, Odontoterapie, Estetică" },
+            { name: "Dr. Iulia Pârcălabu", spec: "Obstetrică și Ginecologie (Licență FMF Londra, colposcopie, histeroscopie)" },
+            { name: "Dr. Cojocaru Claudia", spec: "Cardiologie (Competență ecocardiografie)" },
+            { name: "Dr. Cicani Ana-Maria", spec: "Stomatolog generalist, rezident endodont" },
+            { name: "Dr. Balcu Denise", spec: "Ortodonție și ortopedie dento-facială, Protetică dentară" },
+            { name: "Dr. Șerban Bianca", spec: "Parodontologie, Odontoterapie, Estetică, Stomatologie" },
+            { name: "Dr. Dragoș Dobrițoiu", spec: "Obstetrică-Ginecologie, patologie materno-fetală, laparoscopie" },
+            { name: "Dr. Rusu Alina", spec: "Endocrinologie (Competență în ecografie)" },
+            { name: "Dr. Ochinciuc Mihai", spec: "Chirurgie Oro-Maxilo-Facială și Implantologie" },
+            { name: "Dr. Poroșnicu Andrei", spec: "Chirurgie Plastică, Estetică și Microchirurgie Reconstructivă" },
+            { name: "Dr. Burdușea Mădălina", spec: "Stomatolog generalist, Odontoterapie, Estetică" }
+        ];
+
+        const track = document.getElementById('teamTrack');
+        doctors.forEach(doc => {
+            track.innerHTML += `
+                <div class="doctor-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3>${doc.name}</h3>
+                    <p>${doc.spec}</p>
+                </div>
+            `;
+        });
+
+        function scrollCarousel(direction) {
+            const cardWidth = document.querySelector('.doctor-card').offsetWidth + 20; // latime card + gap
+            track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+        }
+
+        // --- 2. BAZA DE DATE TARIFE ---
+        // Formatată sub formă de Obiect cu Array-uri pentru a economisi mult spațiu în cod
+        const pricingDB = {
+            "Analize medicale Synevo": [
+                ["Pentru o ofertă personalizată vă rugăm să ne contactați.", "Contact"]
+            ],
+            "Obstetrică-Ginecologie": [
+                ["Consultație obstetricală de control", "175"],
+                ["Inserare pesar vaginal pentru scăderea riscului nașterii premature", "600"],
+                ["Ecografie morfologică fetală în trimestrul I, II, III (3D/4D)", "650"],
+                ["Ecografie morfologică a sarcinii gemelare", "850"],
+                ["Ecografie de evaluare a sarcinii in trimestrul I", "450"],
+                ["Pachet PRIMELE EMOȚII / EVALUARE PRENATALĂ", "400"],
+                ["Consultație ginecologică", "250"],
+                ["Consultație ginecologică de control", "175"],
+                ["Consiliere anticoncepțională / infertilitate", "300"],
+                ["Ecografie ginecologică transvaginală", "350"],
+                ["Sonohisterosalpingografie", "1000"],
+                ["Întreruperea medicamentoasă a sarcinii", "800"],
+                ["Întreruperea intervențională a sarcinii", "1500"],
+                ["Inserarea dispozitivului intrauterin (sterilet)", "550"],
+                ["Extragere dispozitiv intrauterin", "250"],
+                ["Pachet Femina: ecografie transvaginală, recoltare PAP", "500"],
+                ["Pachet FĂRĂ GRIJĂ: ecografie transvaginală și mamară", "750"],
+                ["Consultație senologie", "250"],
+                ["Ecografie mamară bilaterală", "350"],
+                ["Spermogramă", "190"]
+            ],
+            "Chirurgie Plastică / Estetică": [
+                ["Consultație specialitate chirurgie plastică", "250"],
+                ["Mezoterapie cu Volite", "1500"],
+                ["Acid hialuronic Juvederm 1 ml", "1500"],
+                ["Acid hialuronic Juvederm 0.5 ml", "1000"],
+                ["Toxină botulinică 1 zonă / 2 zone / 3 zone", "900 / 1200 / 1500"],
+                ["Volumizare buze cu acid hialuronic Juvederm 1 ml", "1500"],
+                ["Estompare riduri cu toxină botulinică (Vistabel)", "1500"]
+            ],
+            "Chirurgie dento-alveolară": [
+                ["Consult de specialitate", "200"],
+                ["Odontectomie", "1000"],
+                ["Adiție os", "1500"],
+                ["Rezecție apicală", "650"],
+                ["Inserare implant Bredent / Osstem", "3000 / 2200"],
+                ["All on 4 (include lucrare provizorie)", "13000"],
+                ["All on 6 (include lucrare provizorie)", "18000"],
+                ["Sinus lift", "3000"],
+                ["Extracție dentară mono si pluriradiculari", "250"],
+                ["Extracție molar de minte (inclus)", "700"]
+            ],
+            "Endodonție": [
+                ["Consultație de specialitate", "150"],
+                ["Tratament endodontic rotativ (mono/bi/pluri cu digă)", "500 / 550 / 600"],
+                ["Tratament endodontic rotativ la Microscop (mono/bi/pluri)", "650 / 700 / 850"],
+                ["Pivot fibră de sticlă", "250"],
+                ["Decontaminare bacteriană cu Laser", "100"],
+                ["Dezobturare dinți", "175 - 250"]
+            ],
+            "Estetică dentară": [
+                ["Albire dentară profesională Opalescence cu Laser", "750"],
+                ["Albire Laser două arcade, profilaxie completă", "1100"],
+                ["Gutieră albire / bruxism", "400 / 350"],
+                ["Obturație fotopolimerizabilă cameleon", "350"]
+            ],
+            "Radiologie dentară": [
+                ["Radiografie digitală retroalveolară", "75"],
+                ["Radiografie digitală panoramică", "100"],
+                ["3D maxilar / mandibular / Total", "400 - 500"]
+            ],
+            "Tratamente Laser": [
+                ["Decontaminare gingivală", "350"],
+                ["Albire dentară cu Laser", "700"],
+                ["Albire dentară cu Laser + detartraj, periaj, Air Flow", "1000"],
+                ["Terapia durerii / Sensibilitate", "100 - 150"],
+                ["Chiuretaj gingival o arcadă / ambele arcade", "800 / 1200"]
+            ],
+            "Protetică": [
+                ["Consultație plan tratament", "250"],
+                ["Cimentare definitivă / element", "65"],
+                ["Coroană metalo-ceramică total fizionomică", "660"],
+                ["Coroană ceramică zirconiu", "1100"],
+                ["Coroană metalo-ceramică pe implant", "1350"],
+                ["Proteză acrilică totală / parțială", "2200"],
+                ["Fațete dentare Amber Mill / dinte", "1500"]
+            ],
+            "Odontoterapie": [
+                ["Obturație din compozit fotopolimerizabil", "275"],
+                ["Obturație fotopolimerizabilă profundă", "350"],
+                ["Obturație din Glass Ionomer / Eugenat de Zinc", "100 / 200"]
+            ],
+            "Ortodonție": [
+                ["Consultație de specialitate", "200"],
+                ["Aparat ortodontic mobil", "1200"],
+                ["Aparat fix cu brackeți metalici / Safir / Iconix", "2500 / 3500 / 2900"],
+                ["Disjunctor (simplu / pe mini implanturi)", "1500 / 4000"],
+                ["Control aparat fix (1 arcadă / 2 arcade)", "150 / 200"],
+                ["Mini implant în scop ortodontic", "600"]
+            ],
+            "Parodontologie": [
+                ["Chiuretaj în câmp închis / deschis pe dinte", "200 / 300"],
+                ["Profilaxie completă (detartraj, periaj, Air Flow)", "350 - 400"],
+                ["Pachet Albire Laser + Profilaxie completă", "1000"]
+            ],
+            "Pedodonție": [
+                ["Consultație medic specialist / periodică", "65 / 50"],
+                ["Sigilare dinți temporari / permanenți", "100 / 110"],
+                ["Profilaxie completă (detartraj, periaj, AirFlow)", "250"],
+                ["Obturație compozit pe dinți temporari", "100 - 150"],
+                ["Extracție dinți temporari", "60 - 120"]
+            ],
+            "Cardiologie": [
+                ["Consultație cardiologică", "200"],
+                ["Consultație cardio + EKG", "250"],
+                ["Consultație cardio + EKG + ecocardiografie", "500"],
+                ["Ecografie cardiacă", "300"],
+                ["Holter EKG interpretare 24h / 48h / 72h", "400 / 450 / 550"],
+                ["Holter TA interpretare 24h / 48h / 72h", "300 / 350 / 450"]
+            ]
+        };
+
+        const desktopTabs = document.getElementById('desktopTabs');
+        const mobileSelect = document.getElementById('mobileCatSelect');
+        const tableBody = document.getElementById('pricingBody');
+
+        // Init UI Tarife
+        let isFirst = true;
+        for (const category in pricingDB) {
+            // Generare Tab Desktop
+            const btn = document.createElement('button');
+            btn.className = `tab-btn ${isFirst ? 'active' : ''}`;
+            btn.innerText = category;
+            btn.onclick = () => changeCategory(category, btn);
+            desktopTabs.appendChild(btn);
+
+            // Generare Optiune Select Mobil
+            const opt = document.createElement('option');
+            opt.value = category;
+            opt.innerText = category;
+            mobileSelect.appendChild(opt);
+
+            if (isFirst) {
+                renderTableRows(category);
+                isFirst = false;
+            }
+        }
+
+        // Functie schimbare categorie
+        function changeCategory(catName, clickedBtn = null) {
+            // Update Desktop Buttons
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+                mobileSelect.value = catName; // Sincronizare cu mobilul
+            } else {
+                // Dacă a fost declanșat din selectul de mobil
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    if(b.innerText === catName) b.classList.add('active');
+                });
+            }
+            // Randare randuri tabel
+            renderTableRows(catName);
+        }
+
+        function renderTableRows(category) {
+            tableBody.innerHTML = ''; // Curata tabelul
+            const items = pricingDB[category];
+            items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item[0]}</td>
+                    <td style="text-align: right; font-weight: 600;">${item[1] === 'Contact' ? '<a href="#contact" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Contact</a>' : item[1] + (item[1] !== '' && !item[1].includes('Lei') ? ' Lei' : '')}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+    </script>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="whatsapp-float">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+</body>
+</html>
